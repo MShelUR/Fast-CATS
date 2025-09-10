@@ -8,12 +8,13 @@ import requests
 from sys import exit, path
 from tqdm import tqdm
 
-import fileutils
-
 __location__ = os.path.realpath(
     os.path.join(os.getcwd(), os.path.dirname(__file__)))
 
 path.append(f'{__location__}/.cats')
+
+# hidden function that returns (netid, password) for the session manager.
+#   this will likely need to be replaced with whatever credential tools you'd prefer
 from cryptogra_fy import get_credentials
 
 
@@ -158,7 +159,8 @@ def main(args):
     
     users = []
     try: # if it's a file, read it
-        users = fileutils.read_whitespace_file(netid_input)
+        with open(netid_input) as in_file:
+            users = in_file.read().split()
     except: # if it isn't, assume a netid
         users = [netid_input]
 
